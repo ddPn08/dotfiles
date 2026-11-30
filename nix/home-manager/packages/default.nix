@@ -51,11 +51,6 @@ let
     # dotenvx # TODO: nixpkgs package broken, re-add when fixed
     ffmpeg
     dotenvx
-
-    # haskell
-    (haskellPackages.hpack)
-    (haskellPackages.hoogle)
-    (haskellPackages.stylish-haskell)
   ];
   darwin-pkgs = with pkgs; [
     mas
