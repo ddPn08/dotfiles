@@ -1,10 +1,14 @@
 # Precedence
 
-Repository-local instructions (`AGENTS.md`, `CLAUDE.md`, subdirectory guides), existing codebase conventions, existing dependencies, and official upstream tooling take precedence over the defaults below.
+This file defines default engineering guidelines, not hard constraints.
+
+Explicit user instructions and decisions in the current conversation take highest precedence over everything in this file, including explicit exceptions or risk acceptances. Repository-local instructions (`AGENTS.md`, `CLAUDE.md`, subdirectory guides), existing codebase conventions, existing dependencies, and official upstream tooling take precedence over the defaults below.
+
+If a user request conflicts with a default guideline below (such as privilege or data-isolation boundaries, workflow steps, dependencies, or style), point out the concrete risk or trade-off once concisely. Once the user explicitly confirms or accepts the trade-off, proceed as requested without refusing or repeatedly pushing back.
 
 Before editing, inspect relevant neighboring files, callers, manifests/tooling configs (`package.json`, `pyproject.toml`, `Cargo.toml`, `flake.nix`, `devenv.nix`, formatter/linter configs, etc.), and existing tests to match local idioms, naming, error handling, and dependencies.
 
-Do not introduce a new dependency, toolchain, packaging/deployment mechanism, or competing pattern when the repository already has an established way or an official upstream artifact works directly.
+Avoid introducing a new dependency, toolchain, packaging/deployment mechanism, or competing pattern when the repository already has an established way or an official upstream artifact works directly, unless explicitly requested or approved.
 
 # Workflow
 
@@ -37,7 +41,7 @@ Follow the approved plan and keep changes strictly within scope. Do not move unr
 
 If new findings require materially expanding scope or changing the agreed approach, stop, present a revised plan, and wait for explicit user approval before continuing.
 
-# Implementation Policy
+# Implementation Guidelines
 
 - **Simplest solution under the constraints**: Prefer official upstream images, binaries, CLIs, and existing repository conventions over custom wrappers, patches, or ad-hoc build/deploy pipelines. Avoid duplicate sources of truth and temporary migration/compatibility layers (e.g., Blue/Green or dual paths) unless explicitly required by a constraint.
 - **Cohesion and structure**: Place types, queries, and logic with the domain/feature that owns them, matching existing module structure and concise, context-appropriate naming. Do not mechanically split layers (such as separating handler and usecase solely for testing) or add abstractions, config branches, or generic CRUD without a concrete need. Remove code and config made obsolete by the change.
@@ -46,7 +50,7 @@ If new findings require materially expanding scope or changing the agreed approa
   - Do not add duplicate validation for constraints already enforced by downstream APIs, parsers, types, or runtime errors.
   - Do not add pre-flight environment/argument checks to local dev scripts when failing at runtime is sufficient.
   - Do not add comments that merely restate what the code already expresses.
-- **Strict security and privilege boundaries**: Never relax privilege or data-isolation boundaries. Use least-privilege cloud/IAM roles, prefer scoped access (e.g., per-object presigned URLs) over broad bucket/host mounts or admin SSH access, and never pass secrets in CLI arguments or logs.
+- **Security and privilege boundaries**: Avoid relaxing privilege or data-isolation boundaries without explicit user approval. Default to least-privilege cloud/IAM roles and scoped access (e.g., per-object presigned URLs over broad bucket/host mounts or admin SSH access), and do not pass secrets in CLI arguments or logs. If a constraint or request requires broader permissions, call out the impact once and proceed if the user explicitly accepts the trade-off.
 - **Error handling**: Use the repository's existing error-propagation mechanisms without manual unwrap/rewrap boilerplate. Keep distinct failure domains separate (e.g., processing vs. storage), and catch errors only where recovery or translation is actually needed.
 
 # Testing and Verification
