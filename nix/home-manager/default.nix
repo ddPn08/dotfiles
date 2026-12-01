@@ -5,6 +5,7 @@
   nixpkgs,
   neovim-nightly-overlay,
   tuicr,
+  pi,
   enableDockerCredentialHelpers ? true,
   ...
 }:
@@ -22,6 +23,7 @@ let
       config
       pkgs
       neovim-nightly-overlay
+      pi
       ;
   };
   modules = import ./modules;

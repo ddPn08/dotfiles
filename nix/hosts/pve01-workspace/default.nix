@@ -4,6 +4,7 @@
   nixos-vscode-server,
   neovim-nightly-overlay,
   tuicr,
+  pi,
 }:
 let
   lib = nixpkgs.lib;
@@ -35,6 +36,7 @@ lib.nixosSystem {
             nixpkgs
             neovim-nightly-overlay
             tuicr
+            pi
             ;
         };
     }

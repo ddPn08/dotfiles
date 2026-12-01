@@ -42,6 +42,7 @@
       "figma"
       "gimp"
       "google-chrome"
+      "google-gemini"
       "gstreamer-runtime"
       "linear-linear"
       "maccy"

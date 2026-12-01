@@ -3,6 +3,7 @@
   config,
   pkgs,
   neovim-nightly-overlay,
+  pi,
 }:
 let
   antigravity-cli = import ./antigravity-cli;
@@ -18,7 +19,7 @@ let
   k9s = import ./k9s;
   lazygit = import ./lazygit;
   nvim = import ./neovim { inherit pkgs neovim-nightly-overlay; };
-  pi-coding-agent = import ./pi-coding-agent;
+  pi-coding-agent = import ./pi-coding-agent { inherit pi; };
   pnpm = import ./pnpm;
   ripgrep = import ./ripgrep;
   starship = import ./starship;

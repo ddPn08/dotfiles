@@ -26,6 +26,11 @@
       url = "github:agavra/tuicr";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    pi = {
+      url = "github:earendil-works/pi/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -38,6 +43,7 @@
       nixos-vscode-server,
       neovim-nightly-overlay,
       tuicr,
+      pi,
       ...
     }:
     {
@@ -50,6 +56,7 @@
             home-manager
             neovim-nightly-overlay
             tuicr
+            pi
             ;
         }
       );
@@ -60,6 +67,7 @@
             home-manager
             neovim-nightly-overlay
             tuicr
+            pi
             ;
         };
         pve01-workspace = import ./nix/hosts/pve01-workspace {
@@ -69,6 +77,7 @@
             nixos-vscode-server
             neovim-nightly-overlay
             tuicr
+            pi
             ;
         };
         wsl = import ./nix/hosts/wsl {
@@ -78,6 +87,7 @@
             home-manager
             neovim-nightly-overlay
             tuicr
+            pi
             ;
         };
       };
@@ -88,6 +98,7 @@
             home-manager
             neovim-nightly-overlay
             tuicr
+            pi
             ;
         };
     };

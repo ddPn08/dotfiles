@@ -3,6 +3,7 @@
   home-manager,
   neovim-nightly-overlay,
   tuicr,
+  pi,
   ...
 }:
 let
@@ -64,6 +65,7 @@ in
             nixpkgs
             neovim-nightly-overlay
             tuicr
+            pi
             ;
         }
       )

@@ -1,3 +1,4 @@
+{ pi }:
 { config, pkgs, ... }:
 let
   configDir = config.programs.pi-coding-agent.configDir;
@@ -16,6 +17,7 @@ in
 
   programs.pi-coding-agent = {
     enable = true;
+    package = pi.packages.${pkgs.stdenv.hostPlatform.system}.default;
     # Pi updates changelog markers and preferences in settings.json at runtime.
     mutableSettings = true;
     settings = {
@@ -30,7 +32,6 @@ in
         "npm:pi-input-history"
         "npm:pi-openai-codex-compat"
         "npm:pi-notify"
-        "npm:@estebanforge/pi-antigravity-bridge"
       ];
     };
     keybindings."app.model.cycleForward" = [ ];
