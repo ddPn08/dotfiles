@@ -81,6 +81,11 @@ in
         copy-mode -u -s '{marked}' -t '{right}' \; \
         send-keys -X -t '{right}' page-up \; \
         select-pane -M
+    '' + lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
+      set -gw monitor-bell on
+      set -g bell-action any
+      set -g visual-bell on
+      set-hook -g alert-bell 'run-shell -b "/usr/bin/afplay /System/Library/Sounds/Tink.aiff"'
     '';
   };
 }

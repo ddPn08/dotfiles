@@ -4,9 +4,16 @@ let
   configDir = config.programs.pi-coding-agent.configDir;
 in
 {
-  # Follow the sound selected in macOS System Settings instead of a fixed file.
   home.sessionVariables = pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-    PI_NOTIFY_SOUND_CMD = "afplay /System/Library/Sounds/Tink.aiff";
+    # pi-notify runs detached, so address the tmux pane's tty instead of /dev/tty.
+    PI_NOTIFY_SOUND_CMD = pkgs.writeShellScript "pi-notify-sound" ''
+      if [ -n "$TMUX" ] && [ -n "$TMUX_PANE" ]; then
+        tty=$(tmux display-message -p -t "$TMUX_PANE" '#{pane_tty}') || exit
+        printf '\a' > "$tty"
+      else
+        exec /usr/bin/afplay /System/Library/Sounds/Tink.aiff
+      fi
+    '';
   };
 
   home.file = {
