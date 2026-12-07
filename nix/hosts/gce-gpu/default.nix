@@ -26,6 +26,7 @@ lib.nixosSystem {
     ({ pkgs, ... }: {
       system.stateVersion = "26.05";
       nixpkgs.config.allowUnfree = true;
+      nix.settings.trusted-users = [ username ];
 
       boot.initrd.availableKernelModules = [ "nvme" ];
       boot.loader.timeout = lib.mkForce 5;
