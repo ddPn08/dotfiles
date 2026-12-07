@@ -118,8 +118,14 @@ return {
 	{
 		"stevearc/conform.nvim",
 		opts = function(_, opts)
+			local util = require("conform.util")
 			opts.formatters_by_ft = opts.formatters_by_ft or {}
 			opts.formatters_by_ft.haskell = { "fourmolu", "stylish-haskell" }
+
+			opts.formatters = opts.formatters or {}
+			opts.formatters["stylish-haskell"] = {
+				cwd = util.root_file({ ".stylish-haskell.yaml", "package.yaml", "cabal.project" }),
+			}
 		end,
 	},
 }

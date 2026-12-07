@@ -17,8 +17,11 @@ in
   };
 
   home.file = {
-    "${configDir}/prompts/self-review.md".source = ./prompts/self-review.md;
-    "${configDir}/prompts/split-plan.md".source = ./prompts/split-plan.md;
+    "${configDir}/prompts/plan.md".source = ./prompts/plan.md;
+    "${configDir}/prompts/review.md".source = ./prompts/review.md;
+    "${configDir}/skills/agy-advisor/SKILL.md".source = ./skills/agy-advisor/SKILL.md;
+    "${configDir}/skills/agy-advisor/assets/readonly-settings.json".source =
+      ./skills/agy-advisor/assets/readonly-settings.json;
     "${configDir}/openai-codex-compat.json".source = ./openai-codex-compat.json;
   };
 

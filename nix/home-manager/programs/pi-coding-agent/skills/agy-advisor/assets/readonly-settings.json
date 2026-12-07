@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "command(git status)",
+      "command(git diff)",
+      "command(git log)",
+      "command(git show)",
+      "command(git branch)",
+      "command(git rev-parse)",
+      "command(git merge-base)",
+      "command(git ls-files)"
+    ],
+    "deny": [
+      "write_file(*)",
+      "edit_file(*)"
+    ]
+  }
+}

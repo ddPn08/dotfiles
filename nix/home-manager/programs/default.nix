@@ -18,7 +18,7 @@ let
   gnupg = import ./gnupg;
   k9s = import ./k9s;
   lazygit = import ./lazygit;
-  nvim = import ./neovim { inherit pkgs neovim-nightly-overlay; };
+  nvim = import ./neovim { inherit config pkgs neovim-nightly-overlay; };
   pi-coding-agent = import ./pi-coding-agent { inherit pi; };
   pnpm = import ./pnpm;
   ripgrep = import ./ripgrep;
