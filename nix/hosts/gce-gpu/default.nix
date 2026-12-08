@@ -42,7 +42,8 @@ lib.nixosSystem {
       };
 
       networking.hostName = "mitsuhori-workspace";
-      networking.useDHCP = true;
+      networking.useDHCP = false;
+      networking.interfaces.eth0.useDHCP = true;
       networking.firewall.enable = true;
       networking.firewall.interfaces.eth0.allowedTCPPorts = [ 22 ];
       # This VM uses instance metadata SSH keys rather than Google OS Login.
