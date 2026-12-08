@@ -22,7 +22,7 @@ lib.nixosSystem {
       pkgs = nixpkgs.legacyPackages.${system};
     })
     home-manager.nixosModules.home-manager
-    ({ pkgs, ... }: {
+    ({ config, pkgs, ... }: {
       system.stateVersion = "26.05";
       nixpkgs.config.allowUnfree = true;
       nix.settings.trusted-users = [ username ];
@@ -63,19 +63,45 @@ lib.nixosSystem {
         shell = pkgs.zsh;
       };
 
-      hardware.graphics = {
-        enable = true;
-        enable32Bit = true;
-      };
+      hardware.graphics.enable = true;
       services.xserver.videoDrivers = [ "nvidia" ];
       hardware.nvidia = {
         open = true;
         nvidiaSettings = false;
       };
       hardware.nvidia-container-toolkit.enable = true;
+
+      environment.etc."nvidia-container-runtime/config.toml".text = ''
+        disable-require = true
+        supported-driver-capabilities = "compat32,compute,display,graphics,ngx,utility,video"
+        [nvidia-container-cli]
+        environment = []
+        ldconfig = "@${lib.getExe' pkgs.glibc "ldconfig"}"
+        load-kmods = true
+        no-cgroups = false
+        path = "${lib.getExe' pkgs.libnvidia-container "nvidia-container-cli"}"
+        [nvidia-container-runtime]
+        mode = "cdi"
+        runtimes = ["docker-runc", "runc", "crun"]
+        [nvidia-container-runtime-hook]
+        path = "${lib.getOutput "tools" config.hardware.nvidia-container-toolkit.package}/bin/nvidia-container-runtime-hook"
+        skip-mode-detection = false
+        [nvidia-ctk]
+        path = "${lib.getExe' config.hardware.nvidia-container-toolkit.package "nvidia-ctk"}"
+      '';
+
       virtualisation.docker = {
         enable = true;
-        enableNvidia = true;
+        daemon.settings = {
+          default-runtime = "nvidia";
+          runtimes.nvidia = {
+            path = "${lib.getOutput "tools" config.hardware.nvidia-container-toolkit.package}/bin/nvidia-container-runtime";
+            args = [ ];
+          };
+        };
+        extraPackages = [
+          (lib.getOutput "tools" config.hardware.nvidia-container-toolkit.package)
+        ];
       };
 
       time.timeZone = "Asia/Tokyo";
