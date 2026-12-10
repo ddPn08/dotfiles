@@ -17,11 +17,6 @@ in
   };
 
   home.file = {
-    "${configDir}/prompts/plan.md".source = ./prompts/plan.md;
-    "${configDir}/prompts/review.md".source = ./prompts/review.md;
-    "${configDir}/skills/agy-advisor/SKILL.md".source = ./skills/agy-advisor/SKILL.md;
-    "${configDir}/skills/agy-advisor/assets/readonly-settings.json".source =
-      ./skills/agy-advisor/assets/readonly-settings.json;
     "${configDir}/openai-codex-compat.json".source = ./openai-codex-compat.json;
   };
 
@@ -33,9 +28,6 @@ in
     settings = {
       "$schema" = "https://pi.dev/schemas/settings.schema.json";
       theme = "light";
-      defaultProvider = "openai-codex";
-      defaultModel = "gpt-6.2-sol";
-      defaultThinkingLevel = "medium";
       hideThinkingBlock = false;
       npmCommand = [ "pnpm" ];
       packages = [
